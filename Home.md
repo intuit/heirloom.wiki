@@ -1,1 +1,1 @@
-Welcome to the heirloom wiki!
+[Overview](https://github.com/live-community/heirloom/wiki/Overview)
