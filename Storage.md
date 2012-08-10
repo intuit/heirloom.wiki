@@ -5,7 +5,7 @@ For example, we can create an archive version **v0.0.1** of a project named **re
 For example:
 
 ```
-heirloom build -b \blue -i v0.0.1 -n red -r us-west-1 -r us-west-2 -r us-east-1
+heirloom build -b blue -i v0.0.1 -n red -r us-west-1 -r us-west-2 -r us-east-1
 ```
 
 This will compress all files in the current working directory and upload it as illustrated below:
