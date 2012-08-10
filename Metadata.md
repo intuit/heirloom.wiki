@@ -1,1 +1,1 @@
-Metadata is stored in SimpleDB.
+[[Metadata.png]]
