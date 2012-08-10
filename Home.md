@@ -1,4 +1,3 @@
-
 # Sections
 
 [Overview Of Heirloom](https://github.com/live-community/heirloom/wiki/Overview)
