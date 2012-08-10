@@ -3,18 +3,18 @@ Heirloom is designed to solve the problem, how do I securely and reliably transf
 Requirements
 
 * Support public and private data.
-* Allow autorization across AWS accounts.
-* Record metadata across instances.
-* Support serving  both metadata and files across regions.
+* Support multiple AWS accounts autorization across accounts.
+* Support setting arbitrary metadata about archives.
+* Support serving both metadata and files across regions.
 
-Datafiles
+Archives
 
-* Data files are stored in S3.
+* Archives files contain data to be distributed by Heirloom.
+* Archives are stored in S3.
 * Multi regions can be specified.
-* Locations of data files are recorded in metadata.
 
 Metadata
 
 * Metadata is stored in SimpleDB.
-
-![Heirloom Example](images/heirloom01.png)
+* Metadata can also include arbitrary data about instances (Test Status, etc).
+* Locations of data files are recorded in metadata.
