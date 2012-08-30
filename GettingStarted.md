@@ -6,7 +6,7 @@ Three key concepts for Heirloom:
 
 **ID:** ID of the archive. An archive can have multiple version. May map back to SCM version. 
 
-By default the metadata and files are put in us-west-1.  Lets rerun setup with all three us regions and put metadata in us-west-2:
+By default the metadata and files are put in us-west-1.  However they can be specified in any domain, lets run setup with all three us regions and put metadata in us-west-2:
 
 ```
 # heirloom setup -b bweaver-heirloom-dev01 -n test -r us-west-1 -r us-west-2 -r us-east-1 -m us-west-2
@@ -19,7 +19,7 @@ By default the metadata and files are put in us-west-1.  Lets rerun setup with a
 2012-08-29 20:11:23 -0700 INFO : Setup complete.
 ```
 
-Buckets are created in all regions, I can now upload an archive.  I will upload a tmp directory on my machine and encrypt it:
+I can now upload an archive. I will upload a tmp directory on my machine and encrypt it:
 
 ```
 # heirloom upload -b bweaver-heirloom-dev01 -n test -i 1.0.0 -r us-west-1 -r us-west-2 -r us-east-1 -m us-west-2 -d /tmp/test_archive -s TheSecret
