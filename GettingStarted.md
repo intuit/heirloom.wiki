@@ -10,6 +10,8 @@ By default the metadata and files are put in us-west-1.  However they can be spe
 
 ```
 # heirloom setup -b bweaver-heirloom-dev01 -n test -r us-west-1 -r us-west-2 -r us-east-1 -m us-west-2
+2012-08-29 20:11:18 -0700 INFO : Bucket 'bweaver-heirloom-dev01-us-west-1' does not exist in 'us-west-1'.
+2012-08-29 20:11:18 -0700 INFO : Creating bucket bweaver-heirloom-dev01-us-west-1 in us-west-1.
 2012-08-29 20:11:18 -0700 INFO : Bucket 'bweaver-heirloom-dev01-us-west-2' does not exist in 'us-west-2'.
 2012-08-29 20:11:18 -0700 INFO : Creating bucket bweaver-heirloom-dev01-us-west-2 in us-west-2.
 2012-08-29 20:11:20 -0700 INFO : Bucket 'bweaver-heirloom-dev01-us-east-1' does not exist in 'us-east-1'.
@@ -37,7 +39,7 @@ I can now upload an archive. I will upload a tmp directory on my machine and enc
 2012-08-29 20:17:29 -0700 INFO : Upload complete.
 ```
 
-This archive can then be tag with additional information.
+This archive can then be tagged with additional information.
 
 ```
 # heirloom tag -n test -m us-west-2 -i 1.0.0 -a 'specs' -u 'passing'
