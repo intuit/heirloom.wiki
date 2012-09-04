@@ -1,103 +1,102 @@
-Three key concepts for Heirloom:
+Key concepts for Heirloom:
 
-**Base:** This is the name of the container for archives.  A base can store multiple archives, it will usually map to a project.
+**Base:** Base is the name of the container for archives. A base can store multiple archives, it will usually map to a project.  The base is used to create unique buckets in each region.
 
 **Name:** Name of the acrhive. Can map to logical peices of an app (bootstrap, app, web, etc).
 
-**ID:** ID of the archive. An archive can have multiple version. May map back to SCM version. 
+**ID:** ID of the archive. An archive can have multiple versions. These versions may map back to an SCM version, or other human identifier (0.0.1).
 
-By default the metadata and files are put in us-west-1.  However they can be specified in any domain, lets run setup with all three us regions and put metadata in us-west-2:
-
-```
-# heirloom setup -b bweaver-heirloom-dev01 -n test -r us-west-1 -r us-west-2 -r us-east-1 -m us-west-2
-2012-08-29 20:11:18 -0700 INFO : Bucket 'bweaver-heirloom-dev01-us-west-1' does not exist in 'us-west-1'.
-2012-08-29 20:11:18 -0700 INFO : Creating bucket bweaver-heirloom-dev01-us-west-1 in us-west-1.
-2012-08-29 20:11:18 -0700 INFO : Bucket 'bweaver-heirloom-dev01-us-west-2' does not exist in 'us-west-2'.
-2012-08-29 20:11:18 -0700 INFO : Creating bucket bweaver-heirloom-dev01-us-west-2 in us-west-2.
-2012-08-29 20:11:20 -0700 INFO : Bucket 'bweaver-heirloom-dev01-us-east-1' does not exist in 'us-east-1'.
-2012-08-29 20:11:20 -0700 INFO : Creating bucket bweaver-heirloom-dev01-us-east-1 in us-east-1.
-2012-08-29 20:11:21 -0700 INFO : Domain 'test' does not exist in 'us-west-2'.
-2012-08-29 20:11:21 -0700 INFO : Creating domain test in us-west-2.
-2012-08-29 20:11:23 -0700 INFO : Setup complete.
-```
-
-I can now upload an archive. I will upload a tmp directory on my machine and encrypt it:
+By default the metadata catalog and files are put in us-west-1.  However any domain combinatino can be specified, lets run setup with all three us regions and put metadata catalog in default region:
 
 ```
-# heirloom upload -b bweaver-heirloom-dev01 -n test -i 1.0.0 -r us-west-1 -r us-west-2 -r us-east-1 -m us-west-2 -d /tmp/test_archive -s TheSecret
-2012-08-29 20:17:23 -0700 INFO : Building Heirloom '/var/folders/66/qpjyz3gn5db7qq4w_4xfz85hrtyt7v/T/archive.tar.gz20120829-29730-1hq2uhr' from '/tmp/test_archive'.
-2012-08-29 20:17:23 -0700 INFO : Archiving with: `cd /tmp/test_archive && tar czf /var/folders/66/qpjyz3gn5db7qq4w_4xfz85hrtyt7v/T/archive.tar.gz20120829-29730-1hq2uhr test.txt`
-2012-08-29 20:17:23 -0700 INFO : Secret provided. Encrypting.
-2012-08-29 20:17:23 -0700 INFO : Create artifact record 1.0.0.
-2012-08-29 20:17:24 -0700 INFO : Build complete.
-2012-08-29 20:17:24 -0700 INFO : Uploading s3://bweaver-heirloom-dev01-us-west-1/test/1.0.0.tar.gz
-2012-08-29 20:17:24 -0700 INFO : Adding attribute s3://bweaver-heirloom-dev01-us-west-1/test/1.0.0.tar.gz.
-2012-08-29 20:17:25 -0700 INFO : Uploading s3://bweaver-heirloom-dev01-us-west-2/test/1.0.0.tar.gz
-2012-08-29 20:17:26 -0700 INFO : Adding attribute s3://bweaver-heirloom-dev01-us-west-2/test/1.0.0.tar.gz.
-2012-08-29 20:17:28 -0700 INFO : Uploading s3://bweaver-heirloom-dev01-us-east-1/test/1.0.0.tar.gz
-2012-08-29 20:17:28 -0700 INFO : Adding attribute s3://bweaver-heirloom-dev01-us-east-1/test/1.0.0.tar.gz.
-2012-08-29 20:17:29 -0700 INFO : Upload complete.
+# heirloom setup -n demo -b brettweaver -r us-west-1 -r us-west-2 -r us-east-1 
+2012-09-04 08:55:36 -0700 INFO : Adding demo to catalog.
+2012-09-04 08:55:37 -0700 INFO : Creating bucket brettweaver-us-west-1 in us-west-1.
+2012-09-04 08:55:40 -0700 INFO : Creating bucket brettweaver-us-west-2 in us-west-2.
+2012-09-04 08:55:42 -0700 INFO : Creating bucket brettweaver-us-east-1 in us-east-1.
+2012-09-04 08:55:43 -0700 INFO : Creating domain demo in us-west-1.
+2012-09-04 08:55:45 -0700 INFO : Setup complete.
 ```
 
-This archive can then be tagged with additional information.
+Now that the Heirloom has been added to the catalog, you can upload your first Heirloom. I will upload a tmp directory on my machine and encrypt it:
 
 ```
-# heirloom tag -n test -m us-west-2 -i 1.0.0 -a 'specs' -u 'passing'
-2012-08-29 20:19:03 -0700 INFO : Tagged test (1.0.0): specs = passing.
+bweaver in ~/code/heirloom.wiki ( 08:59:20 || master )
+# heirloom upload -n demo -d /tmp/demo -i 0.0.1 -s SuperSecret
+2012-09-04 08:59:33 -0700 INFO : Archiving with: `cd /tmp/demo && tar czf /var/folders/66/qpjyz3gn5db7qq4w_4xfz85hrtyt7v/T/archive.tar.gz20120904-17054-1wu8wox test.txt`
+2012-09-04 08:59:33 -0700 INFO : Secret provided. Encrypting.
+2012-09-04 08:59:33 -0700 INFO : Adding entry 0.0.1.
+2012-09-04 08:59:34 -0700 INFO : Uploading s3://brettweaver-us-east-1/demo/0.0.1.tar.gz
+2012-09-04 08:59:35 -0700 INFO : Adding attribute s3://brettweaver-us-east-1/demo/0.0.1.tar.gz.
+2012-09-04 08:59:36 -0700 INFO : Uploading s3://brettweaver-us-west-2/demo/0.0.1.tar.gz
+2012-09-04 08:59:36 -0700 INFO : Adding attribute s3://brettweaver-us-west-2/demo/0.0.1.tar.gz.
+2012-09-04 08:59:37 -0700 INFO : Uploading s3://brettweaver-us-west-1/demo/0.0.1.tar.gz
+2012-09-04 08:59:38 -0700 INFO : Adding attribute s3://brettweaver-us-west-1/demo/0.0.1.tar.gz.
+2012-09-04 08:59:39 -0700 INFO : Upload complete.
+```
+
+This Heirloom can then be tagged with additional information.
+
+```
+# heirloom tag -n demo -i 0.0.1 -a status -u demo
+2012-09-04 08:58:24 -0700 INFO : Tagged demo (0.0.1): status = demo.
 ```
 
 Information about the archive can be viewed:
 
 ```
-# heirloom show -n test -m us-west-2 -i 1.0.0
+# heirloom show -n demo -i 0.0.1
 {
-  "id": "1.0.0",
+  "id": "0.0.1",
   "encrypted": "true",
-  "built_at": "2012-08-30T03:17:23Z",
-  "base": "bweaver-heirloom-dev01",
+  "built_at": "2012-09-04T15:59:33Z",
+  "base": "brettweaver",
   "built_by": "bweaver@SDGL104689e7a.local",
-  "us-west-1-s3-url": "s3://bweaver-heirloom-dev01-us-west-1/test/1.0.0.tar.gz",
-  "us-west-1-http-url": "http://s3-us-west-1.amazonaws.com/bweaver-heirloom-dev01-us-west-1/test/1.0.0.tar.gz",
-  "us-west-1-https-url": "https://s3-us-west-1.amazonaws.com/bweaver-heirloom-dev01-us-west-1/test/1.0.0.tar.gz",
-  "us-west-2-s3-url": "s3://bweaver-heirloom-dev01-us-west-2/test/1.0.0.tar.gz",
-  "us-west-2-http-url": "http://s3-us-west-2.amazonaws.com/bweaver-heirloom-dev01-us-west-2/test/1.0.0.tar.gz",
-  "us-west-2-https-url": "https://s3-us-west-2.amazonaws.com/bweaver-heirloom-dev01-us-west-2/test/1.0.0.tar.gz",
-  "us-east-1-s3-url": "s3://bweaver-heirloom-dev01-us-east-1/test/1.0.0.tar.gz",
-  "us-east-1-http-url": "http://s3.amazonaws.com/bweaver-heirloom-dev01-us-east-1/test/1.0.0.tar.gz",
-  "us-east-1-https-url": "https://s3.amazonaws.com/bweaver-heirloom-dev01-us-east-1/test/1.0.0.tar.gz",
-  "specs": "passing"
+  "us-east-1-s3-url": "s3://brettweaver-us-east-1/demo/0.0.1.tar.gz",
+  "us-east-1-http-url": "http://s3.amazonaws.com/brettweaver-us-east-1/demo/0.0.1.tar.gz",
+  "us-east-1-https-url": "https://s3.amazonaws.com/brettweaver-us-east-1/demo/0.0.1.tar.gz",
+  "us-west-1-s3-url": "s3://brettweaver-us-west-1/demo/0.0.1.tar.gz",
+  "us-west-1-http-url": "http://s3-us-west-1.amazonaws.com/brettweaver-us-west-1/demo/0.0.1.tar.gz",
+  "us-west-1-https-url": "https://s3-us-west-1.amazonaws.com/brettweaver-us-west-1/demo/0.0.1.tar.gz",
+  "us-west-2-s3-url": "s3://brettweaver-us-west-2/demo/0.0.1.tar.gz",
+  "us-west-2-http-url": "http://s3-us-west-2.amazonaws.com/brettweaver-us-west-2/demo/0.0.1.tar.gz",
+  "us-west-2-https-url": "https://s3-us-west-2.amazonaws.com/brettweaver-us-west-2/demo/0.0.1.tar.gz",
+  "status": "demo"
 }
 ```
 
-The archive can then be downloaded from any region (downloading does not require access to metadata):
+The Heirloom can then be downloaded from any region (downloading does not require access to metadata if base and region are both specified):
 
 ```
-# heirloom download -b bweaver-heirloom-dev01 -n test -r us-west-2 -i 1.0.0 -o /tmp -x -s TheSecret
-2012-08-29 20:21:14 -0700 INFO : Downloading s3://bweaver-heirloom-dev01-us-west-2/test/1.0.0.tar.gz from us-west-2.
-2012-08-29 20:21:15 -0700 INFO : Secret provided. Decrypting archive.
-2012-08-29 20:21:15 -0700 INFO : Extracting archive to '/tmp'.
-2012-08-29 20:21:15 -0700 INFO : Download complete
+# heirloom download -n demo -i 0.0.1 -o /tmp/demo_out -s SuperSecret
+2012-09-04 09:01:46 -0700 INFO : Downloading s3://brettweaver-us-west-1/demo/0.0.1.tar.gz from us-west-1.
+2012-09-04 09:01:47 -0700 INFO : Secret provided. Decrypting archive.
+2012-09-04 09:01:47 -0700 INFO : Writing archive to '/tmp/demo_out/0.0.1.tar.gz'.
+2012-09-04 09:01:47 -0700 INFO : Download complete.
 ```
 
-Other AWS accounts can be authorized to download the archive:
+Other AWS accounts can be authorized to download the Heirloom:
 
 ```
-# heirloom authorize -n test -i 1.0.0 -a test@test.com -m us-west-2
-2012-08-29 20:33:03 -0700 INFO : Authorizing access to artifact.
-2012-08-29 20:33:05 -0700 INFO : Authorizing test@test.com to s3://bweaver-heirloom-dev01-us-west-1/test/1.0.0.tar.gz.
-2012-08-29 20:33:07 -0700 INFO : Authorizing test@test.com to s3://bweaver-heirloom-dev01-us-west-2/test/1.0.0.tar.gz.
-2012-08-29 20:33:09 -0700 INFO : Authorizing test@test.com to s3://bweaver-heirloom-dev01-us-east-1/test/1.0.0.tar.gz.
-2012-08-29 20:33:10 -0700 INFO : Authorization complete.
+# heirloom authorize -n demo -i 0.0.1 -a test@test.com
+2012-09-04 09:02:43 -0700 INFO : Authorizing test@test.com.
+2012-09-04 09:02:50 -0700 INFO : Authorization complete.
 ```
 
-And can be destroyed:
+When we are done with this Heirloom, we can destroy it:
 
 ```
-# heirloom destroy -n test -i 1.0.0 -m us-west-2
-2012-08-29 20:22:37 -0700 INFO : Destroying test - 1.0.0
-2012-08-29 20:22:38 -0700 INFO : Destroying 's3://bweaver-heirloom-dev01-us-west-1/test/1.0.0.tar.gz'.
-2012-08-29 20:22:39 -0700 INFO : Destroying 's3://bweaver-heirloom-dev01-us-west-2/test/1.0.0.tar.gz'.
-2012-08-29 20:22:41 -0700 INFO : Destroying 's3://bweaver-heirloom-dev01-us-east-1/test/1.0.0.tar.gz'.
-2012-08-29 20:22:46 -0700 INFO : Domain heirloom_test empty. Destroying.
-2012-08-29 20:22:47 -0700 INFO : Destroy complete.
+# heirloom destroy -n demo -i 0.0.1 
+2012-09-04 09:03:39 -0700 INFO : Destroying demo 0.0.1
+```
+
+We can also teardown the domain and buckets.
+
+```
+# heirloom teardown -n demo
+2012-09-04 09:05:16 -0700 INFO : Destroying bucket brettweaver-us-east-1 in us-east-1.
+2012-09-04 09:05:17 -0700 INFO : Destroying bucket brettweaver-us-west-2 in us-west-2.
+2012-09-04 09:05:18 -0700 INFO : Destroying bucket brettweaver-us-west-1 in us-west-1.
+2012-09-04 09:05:19 -0700 INFO : Destroying domain demo in us-west-1.
+2012-09-04 09:05:20 -0700 INFO : Deleting demo from catalog.
 ```
