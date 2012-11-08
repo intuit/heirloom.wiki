@@ -1,9 +1,9 @@
 ### Sections
 
-**[Overview Of Heirloom](https://github.com/live-community/heirloom/wiki/Overview)**
+**[Overview Of Heirloom](https://github.com/intuit/heirloom/wiki/Overview)**
 
-**[Getting Started](https://github.com/live-community/heirloom/wiki/GettingStarted)**
+**[Getting Started](https://github.com/intuit/heirloom/wiki/GettingStarted)**
 
-**[Archives](https://github.com/live-community/heirloom/wiki/Archives)**
+**[Archives](https://github.com/intuit/heirloom/wiki/Archives)**
 
-**[Metadata](https://github.com/live-community/heirloom/wiki/Metadata)**
+**[Metadata](https://github.com/intuit/heirloom/wiki/Metadata)**
