@@ -1,10 +1,12 @@
 Key concepts for Heirloom:
 
-**Base:** Base is the name of the container for archives. A base can store multiple archives, it will usually map to a project.  The base is used to create unique buckets in each region.
+**Bucket:** Bucket is the prefix name of the S3 bucket for archives. A bucket can store multiple archives, it will usually map to a project.  The bucket is used to create unique buckets in each region. 
 
 **Name:** Name of the acrhive. Can map to logical peices of an app (bootstrap, app, web, etc).
 
 **ID:** ID of the archive. An archive can have multiple versions. These versions may map back to an SCM version, or other human identifier (0.0.1).
+
+**Catalog:** List of known Heirlooms in a given account and region. this is kept in SimpleDB.
 
 By default the metadata catalog and files are put in us-west-1.  However any domain combinatino can be specified, lets run setup with all three us regions and put metadata catalog in default region:
 
@@ -50,7 +52,7 @@ Information about the archive can be viewed:
   "id": "0.0.1",
   "encrypted": "true",
   "built_at": "2012-09-04T15:59:33Z",
-  "base": "brettweaver",
+  "bucket_prefix": "brettweaver",
   "built_by": "bweaver@SDGL104689e7a.local",
   "us-east-1-s3-url": "s3://brettweaver-us-east-1/demo/0.0.1.tar.gz",
   "us-east-1-http-url": "http://s3.amazonaws.com/brettweaver-us-east-1/demo/0.0.1.tar.gz",
@@ -65,7 +67,7 @@ Information about the archive can be viewed:
 }
 ```
 
-The Heirloom can then be downloaded from any region (downloading does not require access to metadata if base and region are both specified):
+The Heirloom can then be downloaded from any region (downloading does not require access to metadata if bucket_prefix and region are both specified):
 
 ```
 # heirloom download -n demo -i 0.0.1 -o /tmp/demo_out -s SuperSecret
@@ -90,7 +92,7 @@ When we are done with this Heirloom, we can destroy it:
 2012-09-04 09:03:39 -0700 INFO : Destroying demo 0.0.1
 ```
 
-We can also teardown the domain and buckets.
+We can also teardown the domain and its associated S3 Bucket and SimpleDB domain.
 
 ```
 # heirloom teardown -n demo
