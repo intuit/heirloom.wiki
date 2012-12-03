@@ -6,4 +6,4 @@
 
 **[Metadata](https://github.com/intuit/heirloom/wiki/Metadata)**
 
-[Get Started!](https://github.com/intuit/heirloom/wiki/GettingStarted)
+**[Get Started!](https://github.com/intuit/heirloom/wiki/GettingStarted)**
