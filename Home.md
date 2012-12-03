@@ -6,4 +6,6 @@
 
 **[Metadata](https://github.com/intuit/heirloom/wiki/Metadata)**
 
+**[Technical Appendix](https://github.com/intuit/heirloom/wiki/Appendix)**
+
 **[Get Started!](https://github.com/intuit/heirloom/wiki/GettingStarted)**
