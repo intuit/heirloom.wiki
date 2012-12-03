@@ -2,7 +2,7 @@
 
 **[Overview Of Heirloom](https://github.com/intuit/heirloom/wiki/Overview)**
 
-**[Archives](https://github.com/intuit/heirloom/wiki/Archives)**
+**[Data](https://github.com/intuit/heirloom/wiki/Data)**
 
 **[Metadata](https://github.com/intuit/heirloom/wiki/Metadata)**
 
