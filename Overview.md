@@ -2,18 +2,20 @@ Heirloom is designed to solve the problem, how do I securely and reliably transf
 
 # Features
 
-* Support public and private data.
-* Support multiple AWS accounts autorization across accounts.
+* Support public and private data. Heirlooms can be set read only by the owner, authorized to other accounts or made public.
+* Support authorizing multiple accounts to access archives.
 * Support setting arbitrary metadata about archives.
-* Support serving both metadata and files across regions.
+* Support serving both metadata and files across multiple AWS regions.
 
-# Heirlooms
+# Data
 
 * Heirlooms contain data which is stored in S3 with associated metadata in SimpleDB.
 * Multi regions can be specified.
+* For more information see the **[Data](https://github.com/intuit/heirloom/wiki/Data)** section.
 
 # Metadata
 
 * Metadata is stored in SimpleDB.
 * Metadata can also include arbitrary data about instances (Test Status, etc).
 * Locations of data files are recorded in metadata.
+* For more information see the **[Metadata](https://github.com/intuit/heirloom/wiki/Metadata)** section.
