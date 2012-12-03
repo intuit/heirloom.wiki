@@ -1,4 +1,4 @@
-Heirloom is designed to solve the problem, how do I securely and reliably transfer my data to instances in the cloud.
+Heirloom is designed to solve the problem, how do I securely and reliably transfer my data to dynamically created AWS EC2 instances in the cloud across multiple regions and account?
 
 # Features
 
@@ -7,10 +7,9 @@ Heirloom is designed to solve the problem, how do I securely and reliably transf
 * Support setting arbitrary metadata about archives.
 * Support serving both metadata and files across regions.
 
-# Archives
+# Heirlooms
 
-* Archives files contain data to be distributed by Heirloom.
-* Archives are stored in S3.
+* Heirlooms contain data which is stored in S3 with associated metadata in SimpleDB.
 * Multi regions can be specified.
 
 # Metadata

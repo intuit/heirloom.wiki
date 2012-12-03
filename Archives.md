@@ -1,7 +1,7 @@
 
-Archives are stored in S3.  Heirloom is designed to support multiple regions.
+Heirlooms are stored in S3.  Heirloom is designed to support multiple regions.
 
-For example, we can create an archive version **v0.0.1** of a project named **red** and upload it to all us regions into a S3 bucket prefixed with **blue** and appended by the region name.
+For example, we can create an Heirloom with ID **v0.0.1** of a project named **red** and upload it to all us regions into a S3 bucket prefixed with **blue** and appended by the region name.
 
 For example:
 
