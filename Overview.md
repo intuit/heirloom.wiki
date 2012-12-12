@@ -25,3 +25,8 @@ Heirloom is designed to solve the problem, how do I securely and reliably transf
 * Heirlooms can be downloaded and decrypted with Heirloom or any S3 tool.
 * Downloads can then be decrypted with either Heirloom or directly with GPG.
 * For more information see the **[Downloading](https://github.com/intuit/heirloom/wiki/Downloading)** section.
+
+# Encryption
+
+* Heirloom supports symmetric AES encryption using GPG.
+* For more information see the **[Encryption](https://github.com/intuit/heirloom/wiki/Encryption)** section.
