@@ -1,8 +1,8 @@
 Key concepts for Heirloom:
 
-**Bucket:** Bucket is the prefix name of the S3 bucket for archives. A bucket can store multiple archives, it will usually map to a project.  The bucket is used to create unique buckets in each region. 
+**Bucket Prefix:** Bucket Prefix is the prefix name of the S3 bucket for archives. 
 
-**Name:** Name of the acrhive. Can map to logical peices of an app (bootstrap, app, web, etc).
+**Name:** Name of the archive. Can map to logical peices of an app (bootstrap, app, web, etc).
 
 **ID:** ID of the archive. An archive can have multiple versions. These versions may map back to an SCM version, or other human identifier (0.0.1).
 
