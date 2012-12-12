@@ -36,8 +36,13 @@ Encrypted:
 For example, the above examples would be stored as follows:
 
 **s3://blue-us-west-1/red/v0.0.1.tar.gz**
+
 **s3://blue-us-west-2/red/v0.0.1.tar.gz**
+
 **s3://blue-us-east-1/red/v0.0.1.tar.gz**
+
 **s3://blue-us-west-1/yellow/v0.0.1.tar.gz**
+
 **s3://blue-us-west-2/yellow/v0.0.1.tar.gz**
+
 **s3://blue-us-east-1/yellow/v0.0.1.tar.gz**
