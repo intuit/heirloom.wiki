@@ -32,3 +32,17 @@ heirloom download -o /tmp/test -n dev_heirloom -i v1.0.0 -s password
 2012-12-12 13:20:05 -0800 INFO : Writing Heirloom to '/tmp/test/v1.0.0.tar.gz'.
 2012-12-12 13:20:05 -0800 INFO : Download complete.
 ```
+
+Or they can be downloaded and decrypted using your favorite S3 tools and GPG.
+
+```
+bweaver in /tmp ( 13:24:32 )
+# s3cmd -c /var/tmp/s3cfg get s3://intu-dev-us-west-1/dev_heirloom/v1.0.0.tar.gz.gpg .
+s3://intu-dev-us-west-1/dev_heirloom/v1.0.0.tar.gz.gpg -> ./v1.0.0.tar.gz.gpg  [1 of 1]
+ 363 of 363   100% in    0s     2.53 kB/s  done
+
+bweaver in /tmp ( 13:24:34 )
+# gpg --passphrase password v1.0.0.tar.gz.gpg
+gpg: AES256 encrypted data
+gpg: encrypted with 1 passphrase
+```
