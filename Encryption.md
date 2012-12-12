@@ -1,6 +1,6 @@
 Heirloom supports encrypting file on upload.  Currently Heirloom supports symmetric AES256 encryption via GPG.  We selected GPG to allow for the download and decryption of files outside of Heirloom.
 
-When an engineer enters a secret (-s or --secret-file) when doing an upload, the tar.gz file is encrypted using the following GPG command before being upload:
+When an engineer enters a secret via **(-s or --secret-file)** when doing an upload, the tar.gz file is encrypted using the following GPG command before being upload:
 
 ```
 gpg --batch --yes -c --cipher-algo AES256 --passphrase SECRET --output OUTPUT INPUT
