@@ -13,6 +13,9 @@ Will compress all files in the current working directory and upload it as illust
 
 ![Heirloom Example](images/heirloom01.png)
 
+Bucket Prefixes
+===============
+
 Multiple projects can share a **Bucket Prefix**.  For example, we can setup project **yellow** to use the **blue** bucket prefix.
 
 ```
@@ -46,3 +49,11 @@ For example, the above examples would be stored as follows:
 **s3://blue-us-west-2/yellow/v0.0.1.tar.gz**
 
 **s3://blue-us-east-1/yellow/v0.0.1.tar.gz**
+
+If yellow had been encrypted, it would be stored as follows:
+
+**s3://blue-us-west-1/yellow/v0.0.1.tar.gz.gpg**
+
+**s3://blue-us-west-2/yellow/v0.0.1.tar.gz.gpg**
+
+**s3://blue-us-east-1/yellow/v0.0.1.tar.gz.gpg**
