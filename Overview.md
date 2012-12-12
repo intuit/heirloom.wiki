@@ -19,3 +19,9 @@ Heirloom is designed to solve the problem, how do I securely and reliably transf
 * Metadata can also include arbitrary data about instances (Test Status, etc).
 * Locations of data files are recorded in metadata.
 * For more information see the **[Metadata](https://github.com/intuit/heirloom/wiki/Metadata)** section.
+
+# Downloading
+
+* Heirlooms can be downloaded and decrypted with Heirloom or any S3 tool.
+* Downloads can then be decrypted with either Heirloom or directly with GPG.
+* For more information see the **[Downloading](https://github.com/intuit/heirloom/wiki/Downloading)** section.
