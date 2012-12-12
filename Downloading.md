@@ -30,9 +30,7 @@ We can download the file from AWS account which has access to the SimpleDB metad
 2012-12-12 13:42:59 -0800 INFO : Download complete.
 ```
 
-You can download it from another account which has been authorized to download the Heirloom, however you will also need to specify the **Bucket Prefix**.
-
-For Example:
+You can authorize another account to download an Heirloom, for example:
 
 ```
 # heirloom authorize -n dev_heirloom -i v1.0.0 -a brett@example.com
@@ -40,7 +38,7 @@ For Example:
 2012-12-12 14:52:58 -0800 INFO : Authorization complete.
 ```
 
-You can then download with credentials from the account **brett@example.com**:
+You can then download with credentials from the account **brett@example.com**, however you will also need to specify the **Bucket Prefix**.
 
 ```
 # heirloom download -o /tmp -n dev_heirloom -i v1.0.0 -b intu-dev -s password
