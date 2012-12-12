@@ -2,7 +2,9 @@ Heirloom supports encrypting file on upload.  Currently Heirloom supports symmet
 
 When an engineer enters a secret (-s or --secret-file) when doing an upload, the tar.gz file is encrypted using the following GPG command before being upload:
 
-**gpg --batch --yes -c --cipher-algo AES256 --passphrase SECRET --output OUTPUT INPUT**
+```
+gpg --batch --yes -c --cipher-algo AES256 --passphrase SECRET --output OUTPUT INPUT
+```
 
 For example:
 
@@ -24,7 +26,7 @@ For example:
 This file can then be downloaded and decrypted using Heirloom:
 
 ```
-heirloom download -o /tmp/test -n dev_heirloom -i v1.0.0 -s password
+# heirloom download -o /tmp/test -n dev_heirloom -i v1.0.0 -s password
 2012-12-12 13:20:04 -0800 INFO : Downloading s3://intu-dev-us-west-1/dev_heirloom/v1.0.0.tar.gz.gpg from us-west-1.
 2012-12-12 13:20:05 -0800 INFO : Secret provided. Decrypting with: 'gpg --batch --yes --cipher-algo AES256 --passphrase XXXXXXXX --output /var/folders/
 66/qpjyz3gn5db7qq4w_4xfz85hrtyt7v/T/archive.tar.gz20121212-83933-1y2djz5 /var/folders/66/qpjyz3gn5db7qq4w_4xfz85hrtyt7v/T/archive.tar.gz.gpg20121212-83
