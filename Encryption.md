@@ -59,4 +59,7 @@ s3://intu-dev-us-west-1/dev_heirloom/v1.0.0.tar.gz.gpg -> ./v1.0.0.tar.gz.gpg  [
 # gpg --passphrase password v1.0.0.tar.gz.gpg
 gpg: AES256 encrypted data
 gpg: encrypted with 1 passphrase
+
+# file v1.0.0.tar.gz
+v1.0.0.tar.gz: gzip compressed data, from Unix, last modified: Wed Dec 12 13:07:02 2012
 ```
