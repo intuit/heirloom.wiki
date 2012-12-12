@@ -5,8 +5,8 @@ For example, we can create an Heirloom with ID **v0.0.1** of a project named **r
 For example:
 
 ```
-heirloom setup -b blue -n red -r us-west-1 -r us-west-2 -r us-east-1
-heirloom upload -n red -i v0.0.1 -d /tmp/test
+# heirloom setup -b blue -n red -r us-west-1 -r us-west-2 -r us-east-1
+# heirloom upload -n red -i v0.0.1 -d /tmp/test
 ```
 
 Will compress all files in the current working directory and upload it as illustrated below:
@@ -16,8 +16,8 @@ Will compress all files in the current working directory and upload it as illust
 Multiple projects can share a **Bucket Prefix**.  For example, we can setup project **yellow** to use the **blue** bucket prefix.
 
 ```
-heirloom setup -b blue -n yellow -r us-west-1 -r us-west-2 -r us-east-1
-heirloom upload -n yellow -i v0.0.1 -d /tmp/test
+# heirloom setup -b blue -n yellow -r us-west-1 -r us-west-2 -r us-east-1
+# heirloom upload -n yellow -i v0.0.1 -d /tmp/test
 ```
 
 Names
@@ -27,8 +27,17 @@ Heirlooms are stored using the following naming convention:
 
 Unencrypted:
 
-s3://BUCKET_PREFIX-REGION/NAME/ID.tar.gz
+**s3://BUCKET_PREFIX-REGION/NAME/ID.tar.gz**
 
 Encrypted:
 
-s3://BUCKET_PREFIX-REGION/NAME/ID.tar.gz.gpg
+**s3://BUCKET_PREFIX-REGION/NAME/ID.tar.gz.gpg**
+
+For example, the above examples would be stored as follows:
+
+**s3://blue-us-west-1/red/v0.0.1.tar.gz**
+**s3://blue-us-west-2/red/v0.0.1.tar.gz**
+**s3://blue-us-east-1/red/v0.0.1.tar.gz**
+**s3://blue-us-west-1/yellow/v0.0.1.tar.gz**
+**s3://blue-us-west-2/yellow/v0.0.1.tar.gz**
+**s3://blue-us-east-1/yellow/v0.0.1.tar.gz**
