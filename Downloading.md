@@ -49,3 +49,15 @@ You can then download with credentials from the account **brett@example.com**, h
 2012-12-12 14:55:28 -0800 INFO : Writing Heirloom to '/tmp/v1.0.0.tar.gz'.
 2012-12-12 14:55:28 -0800 INFO : Download complete.
 ```
+
+You can download it from any region where the Heirloom has been uploaded.
+
+```
+# heirloom download -o /tmp -n dev_heirloom -i v1.0.0 -b intu-dev -s password -r us-west-2
+2012-12-12 14:59:05 -0800 INFO : Downloading s3://intu-dev-us-west-2/dev_heirloom/v1.0.0.tar.gz.gpg from us-west-2.
+2012-12-12 14:59:06 -0800 INFO : Secret provided. Decrypting with: 'gpg --batch --yes --cipher-algo AES256 --passphrase XXXXXXXX --output /var/folders/
+66/qpjyz3gn5db7qq4w_4xfz85hrtyt7v/T/archive.tar.gz20121212-89187-qyb31d /var/folders/66/qpjyz3gn5db7qq4w_4xfz85hrtyt7v/T/archive.tar.gz.gpg20121212-891
+87-14x6vpv 2>&1'
+2012-12-12 14:59:06 -0800 INFO : Writing Heirloom to '/tmp/v1.0.0.tar.gz'.
+2012-12-12 14:59:06 -0800 INFO : Download complete.
+```
