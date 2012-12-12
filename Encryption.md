@@ -36,12 +36,26 @@ heirloom download -o /tmp/test -n dev_heirloom -i v1.0.0 -s password
 Or they can be downloaded and decrypted using your favorite S3 tools and GPG.
 
 ```
-bweaver in /tmp ( 13:24:32 )
+# heirloom show -n dev_heirloom -i v1.0.0 -a
+id                  : v1.0.0
+encrypted           : true
+built_at            : 2012-12-12T21:07:02Z
+built_by            : bweaver@SDGL104689e7a.local
+us-east-1-s3-url    : s3://intu-dev-us-east-1/dev_heirloom/v1.0.0.tar.gz.gpg
+us-east-1-http-url  : http://s3.amazonaws.com/intu-dev-us-east-1/dev_heirloom/v1.0.0.tar.gz.gpg
+us-east-1-https-url : https://s3.amazonaws.com/intu-dev-us-east-1/dev_heirloom/v1.0.0.tar.gz.gpg
+us-west-2-s3-url    : s3://intu-dev-us-west-2/dev_heirloom/v1.0.0.tar.gz.gpg
+us-west-2-http-url  : http://s3-us-west-2.amazonaws.com/intu-dev-us-west-2/dev_heirloom/v1.0.0.tar.gz.gpg
+us-west-2-https-url : https://s3-us-west-2.amazonaws.com/intu-dev-us-west-2/dev_heirloom/v1.0.0.tar.gz.gpg
+us-west-1-s3-url    : s3://intu-dev-us-west-1/dev_heirloom/v1.0.0.tar.gz.gpg
+us-west-1-http-url  : http://s3-us-west-1.amazonaws.com/intu-dev-us-west-1/dev_heirloom/v1.0.0.tar.gz.gpg
+us-west-1-https-url : https://s3-us-west-1.amazonaws.com/intu-dev-us-west-1/dev_heirloom/v1.0.0.tar.gz.gpg
+bucket_prefix       : intu-dev
+
 # s3cmd -c /var/tmp/s3cfg get s3://intu-dev-us-west-1/dev_heirloom/v1.0.0.tar.gz.gpg .
 s3://intu-dev-us-west-1/dev_heirloom/v1.0.0.tar.gz.gpg -> ./v1.0.0.tar.gz.gpg  [1 of 1]
  363 of 363   100% in    0s     2.53 kB/s  done
 
-bweaver in /tmp ( 13:24:34 )
 # gpg --passphrase password v1.0.0.tar.gz.gpg
 gpg: AES256 encrypted data
 gpg: encrypted with 1 passphrase
