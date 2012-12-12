@@ -24,5 +24,11 @@ For example:
 This file can then be downloaded and decrypted using Heirloom:
 
 ```
-
+heirloom download -o /tmp/test -n dev_heirloom -i v1.0.0 -s password
+2012-12-12 13:20:04 -0800 INFO : Downloading s3://intu-dev-us-west-1/dev_heirloom/v1.0.0.tar.gz.gpg from us-west-1.
+2012-12-12 13:20:05 -0800 INFO : Secret provided. Decrypting with: 'gpg --batch --yes --cipher-algo AES256 --passphrase XXXXXXXX --output /var/folders/
+66/qpjyz3gn5db7qq4w_4xfz85hrtyt7v/T/archive.tar.gz20121212-83933-1y2djz5 /var/folders/66/qpjyz3gn5db7qq4w_4xfz85hrtyt7v/T/archive.tar.gz.gpg20121212-83
+933-ut840y 2>&1'
+2012-12-12 13:20:05 -0800 INFO : Writing Heirloom to '/tmp/test/v1.0.0.tar.gz'.
+2012-12-12 13:20:05 -0800 INFO : Download complete.
 ```
