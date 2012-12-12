@@ -30,8 +30,24 @@ We can download the file from AWS account which has access to the SimpleDB metad
 2012-12-12 13:42:59 -0800 INFO : Download complete.
 ```
 
-You can download it from another account which has been authorized to download the Heirloom, however you will also need to specify the **Bucket Prefix**.  For Example:
+You can download it from another account which has been authorized to download the Heirloom, however you will also need to specify the **Bucket Prefix**.
+
+For Example:
 
 ```
+# heirloom authorize -n dev_heirloom -i v1.0.0 -a brett@example.com
+2012-12-12 14:52:50 -0800 INFO : Authorizing brett@weav.net.
+2012-12-12 14:52:58 -0800 INFO : Authorization complete.
 ```
+
+You can then download with credentials from the account **brett@example.com**:
+
+```
+# heirloom download -o /tmp -n dev_heirloom -i v1.0.0 -b intu-dev -s password
+2012-12-12 14:55:28 -0800 INFO : Downloading s3://intu-dev-us-west-1/dev_heirloom/v1.0.0.tar.gz.gpg from us-west-1.
+2012-12-12 14:55:28 -0800 INFO : Secret provided. Decrypting with: 'gpg --batch --yes --cipher-algo AES256 --passphrase XXXXXXXX --output /var/folders/
+66/qpjyz3gn5db7qq4w_4xfz85hrtyt7v/T/archive.tar.gz20121212-89115-fu85 /var/folders/66/qpjyz3gn5db7qq4w_4xfz85hrtyt7v/T/archive.tar.gz.gpg20121212-89115
+-1siu6my 2>&1'
+2012-12-12 14:55:28 -0800 INFO : Writing Heirloom to '/tmp/v1.0.0.tar.gz'.
+2012-12-12 14:55:28 -0800 INFO : Download complete.
 ```
