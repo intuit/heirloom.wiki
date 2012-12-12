@@ -19,3 +19,16 @@ Multiple projects can share a **Bucket Prefix**.  For example, we can setup proj
 heirloom setup -b blue -n yellow -r us-west-1 -r us-west-2 -r us-east-1
 heirloom upload -n yellow -i v0.0.1 -d /tmp/test
 ```
+
+Names
+=====
+
+Heirlooms are stored using the following naming convention:
+
+Unencrypted:
+
+s3://BUCKET_PREFIX-REGION/NAME/ID.tar.gz
+
+Encrypted:
+
+s3://BUCKET_PREFIX-REGION/NAME/ID.tar.gz.gpg
