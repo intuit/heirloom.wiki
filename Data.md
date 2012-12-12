@@ -1,14 +1,21 @@
+Heirlooms are stored in S3.  Heirloom is designed to support storing files in using a specific convention across multiple regions.
 
-Heirlooms are stored in S3.  Heirloom is designed to support multiple regions.
-
-For example, we can create an Heirloom with ID **v0.0.1** of a project named **red** and upload it to all us regions into a S3 bucket prefixed with **blue** and appended by the region name.
+For example, we can create an Heirloom with ID **v0.0.1** of a project named **red** and upload it to all us regions into a S3 bucket with **blue** prefixed and appended by the region name.
 
 For example:
 
 ```
-heirloom build -b blue -i v0.0.1 -n red -r us-west-1 -r us-west-2 -r us-east-1
+heirloom setup -b blue -n red -r us-west-1 -r us-west-2 -r us-east-1
+heirloom upload -n red -i v0.0.1 -d /tmp/test
 ```
 
 Will compress all files in the current working directory and upload it as illustrated below:
 
 ![Heirloom Example](images/heirloom01.png)
+
+Multiple projects can share a **Bucket Prefix**.  For example, we can setup project **yellow** to use the **blue** bucket prefix.
+
+```
+heirloom setup -b blue -n yellow -r us-west-1 -r us-west-2 -r us-east-1
+heirloom upload -n yellow -i v0.0.1 -d /tmp/test
+```
