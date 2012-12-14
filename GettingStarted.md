@@ -49,22 +49,22 @@ This Heirloom can then be tagged with additional information.
 Information about the archive can be viewed:
 
 ```
-# heirloom show -n demo -i 0.0.1
+# heirloom show -n demo -i 0.0.1 -a
 {
   "id": "0.0.1",
   "encrypted": "true",
   "built_at": "2012-09-04T15:59:33Z",
   "bucket_prefix": "brettweaver",
   "built_by": "bweaver@SDGL104689e7a.local",
-  "us-east-1-s3-url": "s3://brettweaver-us-east-1/demo/0.0.1.tar.gz",
-  "us-east-1-http-url": "http://s3.amazonaws.com/brettweaver-us-east-1/demo/0.0.1.tar.gz",
-  "us-east-1-https-url": "https://s3.amazonaws.com/brettweaver-us-east-1/demo/0.0.1.tar.gz",
-  "us-west-1-s3-url": "s3://brettweaver-us-west-1/demo/0.0.1.tar.gz",
-  "us-west-1-http-url": "http://s3-us-west-1.amazonaws.com/brettweaver-us-west-1/demo/0.0.1.tar.gz",
-  "us-west-1-https-url": "https://s3-us-west-1.amazonaws.com/brettweaver-us-west-1/demo/0.0.1.tar.gz",
-  "us-west-2-s3-url": "s3://brettweaver-us-west-2/demo/0.0.1.tar.gz",
-  "us-west-2-http-url": "http://s3-us-west-2.amazonaws.com/brettweaver-us-west-2/demo/0.0.1.tar.gz",
-  "us-west-2-https-url": "https://s3-us-west-2.amazonaws.com/brettweaver-us-west-2/demo/0.0.1.tar.gz",
+  "us-east-1-s3-url": "s3://brettweaver-us-east-1/demo/0.0.1.tar.gz.gpg",
+  "us-east-1-http-url": "http://s3.amazonaws.com/brettweaver-us-east-1/demo/0.0.1.tar.gz.gpg",
+  "us-east-1-https-url": "https://s3.amazonaws.com/brettweaver-us-east-1/demo/0.0.1.tar.gz.gpg",
+  "us-west-1-s3-url": "s3://brettweaver-us-west-1/demo/0.0.1.tar.gz.gpg",
+  "us-west-1-http-url": "http://s3-us-west-1.amazonaws.com/brettweaver-us-west-1/demo/0.0.1.tar.gz.gpg",
+  "us-west-1-https-url": "https://s3-us-west-1.amazonaws.com/brettweaver-us-west-1/demo/0.0.1.tar.gz.gpg",
+  "us-west-2-s3-url": "s3://brettweaver-us-west-2/demo/0.0.1.tar.gz.gpg",
+  "us-west-2-http-url": "http://s3-us-west-2.amazonaws.com/brettweaver-us-west-2/demo/0.0.1.tar.gz.gpg",
+  "us-west-2-https-url": "https://s3-us-west-2.amazonaws.com/brettweaver-us-west-2/demo/0.0.1.tar.gz.gpg",
   "status": "demo"
 }
 ```
