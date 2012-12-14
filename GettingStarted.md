@@ -30,12 +30,12 @@ bweaver in ~/code/heirloom.wiki ( 08:59:20 || master )
 2012-09-04 08:59:33 -0700 INFO : Archiving with: `cd /tmp/demo && tar czf /var/folders/66/qpjyz3gn5db7qq4w_4xfz85hrtyt7v/T/archive.tar.gz20120904-17054-1wu8wox test.txt`
 2012-09-04 08:59:33 -0700 INFO : Secret provided. Encrypting.
 2012-09-04 08:59:33 -0700 INFO : Adding entry 0.0.1.
-2012-09-04 08:59:34 -0700 INFO : Uploading s3://brettweaver-us-east-1/demo/0.0.1.tar.gz
-2012-09-04 08:59:35 -0700 INFO : Adding attribute s3://brettweaver-us-east-1/demo/0.0.1.tar.gz.
-2012-09-04 08:59:36 -0700 INFO : Uploading s3://brettweaver-us-west-2/demo/0.0.1.tar.gz
-2012-09-04 08:59:36 -0700 INFO : Adding attribute s3://brettweaver-us-west-2/demo/0.0.1.tar.gz.
-2012-09-04 08:59:37 -0700 INFO : Uploading s3://brettweaver-us-west-1/demo/0.0.1.tar.gz
-2012-09-04 08:59:38 -0700 INFO : Adding attribute s3://brettweaver-us-west-1/demo/0.0.1.tar.gz.
+2012-09-04 08:59:34 -0700 INFO : Uploading s3://brettweaver-us-east-1/demo/0.0.1.tar.gz.gpg
+2012-09-04 08:59:35 -0700 INFO : Adding attribute s3://brettweaver-us-east-1/demo/0.0.1.tar.gz.gpg.
+2012-09-04 08:59:36 -0700 INFO : Uploading s3://brettweaver-us-west-2/demo/0.0.1.tar.gz.gpg
+2012-09-04 08:59:36 -0700 INFO : Adding attribute s3://brettweaver-us-west-2/demo/0.0.1.tar.gz.gpg.
+2012-09-04 08:59:37 -0700 INFO : Uploading s3://brettweaver-us-west-1/demo/0.0.1.tar.gz.gpg
+2012-09-04 08:59:38 -0700 INFO : Adding attribute s3://brettweaver-us-west-1/demo/0.0.1.tar.gz.gpg.
 2012-09-04 08:59:39 -0700 INFO : Upload complete.
 ```
 
@@ -73,7 +73,7 @@ The Heirloom can then be downloaded from any region (downloading does not requir
 
 ```
 # heirloom download -n demo -i 0.0.1 -o /tmp/demo_out -s SuperSecret
-2012-09-04 09:01:46 -0700 INFO : Downloading s3://brettweaver-us-west-1/demo/0.0.1.tar.gz from us-west-1.
+2012-09-04 09:01:46 -0700 INFO : Downloading s3://brettweaver-us-west-1/demo/0.0.1.tar.gz.gpg from us-west-1.
 2012-09-04 09:01:47 -0700 INFO : Secret provided. Decrypting archive.
 2012-09-04 09:01:47 -0700 INFO : Writing archive to '/tmp/demo_out/0.0.1.tar.gz'.
 2012-09-04 09:01:47 -0700 INFO : Download complete.
