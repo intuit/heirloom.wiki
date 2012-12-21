@@ -16,12 +16,14 @@ Will compress all files in the current working directory and upload it as illust
 Bucket Prefixes
 ===============
 
-Multiple projects can share a **Bucket Prefix**.  For example, we can setup project **yellow** to use the **blue** bucket prefix.
+Multiple projects can share a **Bucket Prefix**.  For example, we can setup project **yellow** to use the **blue** bucket prefix as well.
 
 ```
 # heirloom setup -b blue -n yellow -r us-west-1 -r us-west-2 -r us-east-1
 # heirloom upload -n yellow -i v0.0.1 -d /tmp/test
 ```
+
+![Heirloom Example](images/heirloom02.png)
 
 Names
 =====
