@@ -8,9 +8,28 @@ Key concepts for Heirloom:
 
 **Catalog:** List of known Heirlooms in a given account and region. this is kept in SimpleDB.
 
-By default the metadata catalog and files are put in **us-west-1** by default, however any region combination can be specified.
+# Setup
 
-Lets run setup with all three us regions and put metadata catalog in default region:
+This will assume you have Ruby 1.9.2 or higher installed on your system.  To install heirloom, run:
+
+```
+gem install heirloom
+```
+
+Next, you need to setup your config file. By default, heirloom will look for it in **$HOME/.heirloom.yml**
+
+```
+default:
+  access_key: XXX
+  secret_key: YYY
+  metadata_region: us-west-2
+```
+
+Thats it!  You can get started using Heirloom!
+
+# Usage
+
+Lets run setup with all three us regions and put metadata catalog in default region specified in the config file:
 
 ```
 # heirloom setup -n demo -b brettweaver -r us-west-1 -r us-west-2 -r us-east-1 
