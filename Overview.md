@@ -33,3 +33,7 @@ Heirloom is designed to solve the problem, how do I securely and reliably transf
 * Heirloom supports symmetric AES encryption using GPG.
 * Heirloom supports manual key rotation.
 * For more information see the **[Encryption](https://github.com/intuit/heirloom/wiki/Encryption)** section.
+
+# Get Started!
+
+* See the **[getting started](https://github.com/intuit/heirloom/wiki/GettingStarted)** page
