@@ -8,7 +8,7 @@ Key concepts for Heirloom:
 
 **Catalog:** List of known Heirlooms in a given account and region. this is kept in SimpleDB.
 
-By default the metadata catalog and files are put in us-west-1, however any domain combintation can be specified.
+By default the metadata catalog and files are put in **us-west-1** by default, however any region combination can be specified.
 
 Lets run setup with all three us regions and put metadata catalog in default region:
 
