@@ -8,15 +8,17 @@ Heirloom is designed to solve the problem, how do I securely and reliably transf
 * Supports authorizing multiple accounts to access archives.
 * Consistent naming of buckets, folders and archives across regions.
 
-
 # Vocabulary
 
-* **Catalog:** List of known archives for a given account and region. This is kept in SimpleDB.
+* **Heirloom:** The name of a collection of archives in a logical grouping.  For example, an application will likely have a **app** and **config** Heirloom they setup.
+* **Catalog:** List of known Heirlooms for a given account and region. This is kept in SimpleDB.
+* **ID:** ID of the archive. An Heirloom can have multiple IDs. These IDs may map back to an SCM version, or other human identifier (0.0.1).
+* **Name:** Name of the Heirloom. Can map to logical pieces of an application (app, chef).
+* **Archive:** The files contained in the individual ID of an Heirloom.  This maps to an encrypted tar archive which is kept in the desired regions.
 * **Metadata Region:** The region where the metadata is kept.  This is separate (though it may overlap) from the region where the archives are stored in S3.
 * **Bucket Prefix:** The Bucket Prefix is the name prepended onto all S3 buckets.
-* **Name:** Name of the Heirloom. Can map to logical pieces of an application (app, chef).
-* **ID:** ID of the archive. An Heirloom can have multiple IDs. These IDs may map back to an SCM version, or other human identifier (0.0.1).
-* **Archive:** The files contained in the individual ID of an Heirloom.  This maps to an encrypted tar archive which is kept in the desired regions. 
+
+ 
 
 # Data
 
