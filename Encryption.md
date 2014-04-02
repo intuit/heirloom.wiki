@@ -91,4 +91,6 @@ Keys can be manually rotated by downloading and re-uploading the file with a new
 
 ```
 
-This will eventually be automated with error checking and full validation.
+There is also a **rotate** command which will perform the above download -> decrypt -> re-encrypt -> upload for you.  For more information, run
+
+    heirloom rotate -h
