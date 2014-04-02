@@ -1,13 +1,3 @@
-Key concepts for Heirloom:
-
-**Bucket Prefix:** Bucket Prefix is the prefix name of the S3 bucket for archives. 
-
-**Name:** Name of the archive. Can map to logical peices of an app (bootstrap, app, web, etc).
-
-**ID:** ID of the archive. An archive can have multiple versions. These versions may map back to an SCM version, or other human identifier (0.0.1).
-
-**Catalog:** List of known Heirlooms in a given account and region. this is kept in SimpleDB.
-
 # Setup
 
 This will assume you have Ruby 1.9.2 or higher installed on your system.  To install heirloom, run:
