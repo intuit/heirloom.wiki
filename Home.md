@@ -13,5 +13,3 @@
 **[Technical Appendix](https://github.com/intuit/heirloom/wiki/Appendix)**
 
 **[Get Started!](https://github.com/intuit/heirloom/wiki/GettingStarted)**
-
-**[Best Practices](https://github.com/intuit/heirloom/wiki/BestPractices)**
