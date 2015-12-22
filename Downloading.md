@@ -34,7 +34,7 @@ You can authorize another account to download an Heirloom, for example:
 
 ```
 # heirloom authorize -n dev_heirloom -i v1.0.0 -a brett@example.com
-2012-12-12 14:52:50 -0800 INFO : Authorizing brett@weav.net.
+2012-12-12 14:52:50 -0800 INFO : Authorizing brett@example.com.
 2012-12-12 14:52:58 -0800 INFO : Authorization complete.
 ```
 
